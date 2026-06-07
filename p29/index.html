@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- [P30-VULN-1] CSP 헤더 미설정: Content-Security-Policy meta 태그 없음 -->
+  <!-- [P30-VULN-2] X-Frame-Options 미설정: 클릭재킹 방어 없음 -->
+  <title>Your Name — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">YN<span class="logo-dot">.</span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <!-- [P30-VULN-3] XSS: URL ?greeting= 파라미터를 innerHTML로 삽입 (비검증) -->
+          <p class="hero-label" id="greeting-msg"></p>
+          <h1 class="hero-name">Your<br><em>Name</em></h1>
+          <p class="hero-role">백엔드 개발자 지망생</p>
+          <p class="hero-sub">가천대학교 컴퓨터공학과 · 2022—</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-link">연락하기 →</a>
+            <!-- [P30-VULN-4] target=_blank에 rel="noopener noreferrer" 없음 (탭내빙 위험) -->
+            <a href="https://github.com/your-username" target="_blank" class="btn-link btn-muted">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="hero-deco" aria-hidden="true">
+          <span class="deco-initials">YN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title">About</h2>
+        </div>
+        <div class="about-body">
+          <dl class="meta-list">
+            <dt>학교</dt><dd>가천대학교 컴퓨터공학과</dd>
+            <dt>위치</dt><dd>경기도 성남시</dd>
+            <dt>이메일</dt><dd>your-email@gachon.ac.kr</dd>
+            <dt>관심 분야</dt><dd>백엔드 개발 · 웹 보안</dd>
+          </dl>
+          <div class="about-bio">
+            <p>저는 <strong>Your Name</strong>입니다. 가천대학교 컴퓨터공학과에 재학 중이며, 신뢰할 수 있는 서버와 안전한 서비스를 만드는 일에 관심이 많습니다.</p>
+            <p>사이드 프로젝트와 보안 실습(P29/P30)을 통해 이론과 실전을 함께 익히고 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Skills</h2>
+        </div>
+        <div class="skills-table">
+          <div class="skills-row">
+            <span class="skills-cat">Languages</span>
+            <span class="skills-items">Python · Java · JavaScript · C</span>
+          </div>
+          <div class="skills-row">
+            <span class="skills-cat">Frameworks</span>
+            <span class="skills-items">Spring Boot · Django</span>
+          </div>
+          <div class="skills-row">
+            <span class="skills-cat">Tools</span>
+            <span class="skills-items">Git · Docker · MySQL</span>
+          </div>
+          <div class="skills-row skills-row--learning">
+            <span class="skills-cat">Learning</span>
+            <span class="skills-items">AWS · Kubernetes · 웹 보안</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <ol class="project-list">
+
+          <li class="project-item">
+            <div class="project-meta">
+              <span class="project-num">01</span>
+              <p class="project-tech">Java · Spring Boot · MySQL</p>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Todo Manager</h3>
+              <p class="project-desc">Spring Boot + MySQL 기반 할 일 관리 REST API. JWT 인증 및 역할 기반 접근 제어 구현.</p>
+              <!-- [P30-VULN-4] rel="noopener noreferrer" 없음 -->
+              <a href="https://github.com/your-username/todo-manager" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="project-item">
+            <div class="project-meta">
+              <span class="project-num">02</span>
+              <p class="project-tech">HTML · CSS · JavaScript</p>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">정적 포트폴리오</h3>
+              <p class="project-desc">HTML/CSS/JS만으로 구성한 정적 포트폴리오 사이트. P29 실습 결과물.</p>
+              <a href="https://github.com/your-username/portfolio" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="project-item">
+            <div class="project-meta">
+              <span class="project-num">03</span>
+              <p class="project-tech">Security · XSS · CSP</p>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">웹 보안 취약점 분석</h3>
+              <p class="project-desc">P30 실습: XSS, 민감 정보 노출, 보안 헤더 미설정, 오픈 리다이렉트 점검 및 패치 기록.</p>
+              <span class="project-link project-link--soon">준비 중</span>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Contact</h2>
+        </div>
+        <p class="contact-lead">채용 문의나 협업 제안을 환영합니다.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:your-email@gachon.ac.kr" class="contact-value">your-email@gachon.ac.kr</a>
+          </li>
+          <!-- [P30-VULN-4] rel 속성 없는 외부 링크 -->
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/your-username" target="_blank" class="contact-value">github.com/your-username</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://linkedin.com/in/your-profile" target="_blank" class="contact-value">linkedin.com/in/your-profile</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2025 Your Name</span>
+      <span>P29 실습 포트폴리오</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

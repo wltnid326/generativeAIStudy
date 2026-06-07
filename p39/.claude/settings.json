@@ -1,0 +1,18 @@
+{
+  "_comment": "Claude Code 프로젝트 설정 파일",
+  "_comment_hooks": "hooks 섹션에 Stop Hook을 등록합니다. Claude가 응답을 끝낼 때마다 on-stop.ps1이 실행됩니다.",
+  "hooks": {
+    "Stop": [
+      {
+        "_comment": "Stop Hook: Claude Code가 응답을 완료할 때 실행됩니다.",
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .claude\\hooks\\on-stop.ps1"
+          }
+        ]
+      }
+    ]
+  }
+}

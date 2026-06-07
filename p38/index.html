@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모의 면접 — 쓰리빌리언 프론트엔드</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============================================================
+       헤더 + 탭 내비게이션
+       ============================================================ -->
+  <header class="app-header">
+    <div class="app-logo">MOCK<span>/</span>INTERVIEW</div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="jobs"      role="tab">채용 탐색</button>
+      <button class="nav-tab"        data-view="jd"        role="tab">JD 요약</button>
+      <button class="nav-tab"        data-view="interview" role="tab">면접 진행</button>
+      <button class="nav-tab"        data-view="result"    role="tab">결과 보기</button>
+    </nav>
+
+    <div class="header-progress" id="header-progress"></div>
+  </header>
+
+  <!-- ============================================================
+       메인 콘텐츠
+       ============================================================ -->
+  <main class="main-content" role="main">
+
+    <!-- ===========================================================
+         화면 A: 채용 사이트 탐색
+         =========================================================== -->
+    <section id="view-jobs" class="view active" role="tabpanel">
+
+      <h1 class="section-title">채용 사이트 탐색</h1>
+      <p class="section-sub">관심 있는 공고를 찾아보세요. 각 사이트는 새 탭으로 열립니다.</p>
+
+      <div id="job-sites-grid" class="job-sites-grid">
+        <!-- app.js에서 동적 렌더링 -->
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="text-align: center;">
+        <button class="btn btn-primary btn-lg" onclick="showView('jd')">
+          JD 요약 확인하기 →
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ===========================================================
+         화면 B: JD 요약
+         =========================================================== -->
+    <section id="view-jd" class="view" role="tabpanel">
+
+      <!-- 히어로 배너 -->
+      <div class="jd-hero">
+        <div class="jd-company">3billion · 헬스케어 스타트업</div>
+        <h1 class="jd-title">[신입/주니어급]<br>프론트엔드 개발자</h1>
+        <div class="jd-meta">
+          <span class="jd-meta-item">신입~5년</span>
+          <span class="jd-meta-item">정규직 (수습 3개월)</span>
+          <span class="jd-meta-item">서울 강남 선릉역</span>
+        </div>
+        <a
+          href="https://jumpit.saramin.co.kr/position/41687627"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="jd-url-link"
+        >
+          점핏에서 원본 공고 보기 ↗
+        </a>
+      </div>
+
+      <!-- 기술 스택 섹션 -->
+      <div class="jd-sections">
+
+        <div class="jd-section">
+          <div class="jd-section-title">필수 기술 스택</div>
+          <div class="badge-group" id="jd-required-badges">
+            <!-- app.js에서 렌더링 -->
+          </div>
+        </div>
+
+        <div class="jd-section">
+          <div class="jd-section-title">우대 기술 스택</div>
+          <div class="badge-group" id="jd-preferred-badges">
+            <!-- app.js에서 렌더링 -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 주요 업무 -->
+      <div class="jd-tasks">
+        <div class="jd-section-title">주요 업무</div>
+        <ul class="jd-task-list" id="jd-tasks-list">
+          <!-- app.js에서 렌더링 -->
+        </ul>
+      </div>
+
+      <!-- 시작 버튼 -->
+      <div class="jd-start-row">
+        <button class="btn btn-primary btn-lg" id="btn-start-interview">
+          면접 시작하기 →
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ===========================================================
+         화면 C: 면접 진행
+         =========================================================== -->
+    <section id="view-interview" class="view" role="tabpanel">
+
+      <!-- 진행률 바 -->
+      <div class="progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <span class="progress-label" id="progress-label">1 / 16</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 6.25%;"></div>
+        </div>
+        <span class="progress-percent" id="progress-percent">6%</span>
+      </div>
+
+      <!-- 질문 카드 -->
+      <div class="question-card">
+
+        <div class="question-header">
+          <span class="question-id" id="question-id">T1</span>
+          <span class="badge badge-category badge-tech" id="question-category">기술</span>
+        </div>
+
+        <p class="question-text" id="question-text">
+          질문이 여기에 표시됩니다.
+        </p>
+
+        <!-- 토글 섹션 -->
+        <div class="toggle-sections">
+
+          <div>
+            <button class="toggle-btn" id="intent-toggle" type="button">
+              <span>면접관 의도 확인</span>
+              <span class="toggle-arrow">▼</span>
+            </button>
+            <div class="toggle-content" id="intent-content">
+              <p id="intent-content-text"></p>
+            </div>
+          </div>
+
+          <div>
+            <button class="toggle-btn" id="keypoints-toggle" type="button">
+              <span>핵심 포인트 보기</span>
+              <span class="toggle-arrow">▼</span>
+            </button>
+            <div class="toggle-content" id="keypoints-content">
+              <ul id="keypoints-list"></ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 답변 입력 카드 -->
+      <div class="answer-card">
+
+        <div class="answer-label-row">
+          <span class="answer-label">내 답변 작성</span>
+          <span class="timer-display timer-normal" id="timer-display">00:00</span>
+        </div>
+
+        <textarea
+          id="answer-textarea"
+          class="answer-textarea"
+          placeholder="답변을 자유롭게 작성하세요.&#10;&#10;팁: STAR 구조(상황→과제→행동→결과)를 활용하면 더 구체적인 답변이 됩니다.&#10;모를 때는 알고 있는 것과 모르는 것을 솔직하게 구분하고 학습 의지를 표현하세요."
+          rows="8"
+          aria-label="면접 답변 입력"
+        ></textarea>
+
+        <div class="char-count" id="char-count">0자</div>
+
+      </div>
+
+      <!-- 버튼 행 -->
+      <div class="action-row">
+        <button class="btn btn-secondary" id="btn-prev" type="button">← 이전</button>
+        <button class="btn btn-success"   id="btn-save" type="button">답변 저장</button>
+        <button class="btn btn-primary"   id="btn-next" type="button">다음 →</button>
+        <div class="action-row-spacer"></div>
+        <span class="save-status" id="save-status">저장됨 ✓</span>
+        <button class="btn btn-danger btn-sm" id="btn-reset" type="button">전체 초기화</button>
+      </div>
+
+    </section>
+
+    <!-- ===========================================================
+         화면 D: 결과 & 피드백
+         =========================================================== -->
+    <section id="view-result" class="view" role="tabpanel">
+
+      <!-- 히어로 -->
+      <div class="result-hero">
+        <span class="result-emoji">🎯</span>
+        <h2 class="result-headline" id="result-headline">모의 면접 완료!</h2>
+        <p class="result-subline">쓰리빌리언 [신입/주니어급] 프론트엔드 개발자</p>
+
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="result-stat-value" id="result-answered">0</span>
+            <span class="result-stat-label">답변 완료</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="result-total">16</span>
+            <span class="result-stat-label">전체 질문</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 답변 리뷰 목록 -->
+      <h2 class="section-title">전체 답변 리뷰</h2>
+      <p class="section-sub">작성한 답변을 다시 한번 검토해보세요.</p>
+
+      <div class="review-list" id="review-list">
+        <!-- app.js에서 동적 렌더링 -->
+      </div>
+
+      <!-- 피드백 프롬프트 생성 섹션 -->
+      <div class="feedback-section">
+
+        <h3 class="feedback-title">Claude Code 피드백 요청</h3>
+        <p class="feedback-desc">
+          버튼을 클릭하면 Claude Code에 붙여넣을 수 있는 피드백 요청 프롬프트가 자동으로 생성됩니다.<br>
+          생성된 프롬프트를 복사해서 Claude Code 대화창에 붙여넣기 하세요.
+        </p>
+
+        <button class="btn btn-primary" id="btn-generate-prompt" type="button">
+          피드백 프롬프트 생성하기
+        </button>
+
+        <!-- 생성된 프롬프트 출력 영역 -->
+        <div class="prompt-output" id="prompt-output">
+          <textarea
+            id="prompt-textarea"
+            class="prompt-textarea"
+            readonly
+            aria-label="생성된 피드백 프롬프트"
+          ></textarea>
+
+          <div class="prompt-actions">
+            <button class="btn btn-success" id="btn-copy-prompt" type="button">
+              클립보드에 복사
+            </button>
+            <span class="copy-status" id="copy-status">복사 완료! ✓</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 하단 액션 버튼 -->
+      <div class="result-actions">
+        <button class="btn btn-secondary" id="btn-retry" type="button">
+          면접 다시 시작
+        </button>
+        <button class="btn btn-primary" id="btn-go-home" type="button">
+          처음으로 돌아가기
+        </button>
+      </div>
+
+    </section>
+
+  </main><!-- /main -->
+
+</div><!-- /#app -->
+
+<script src="app.js"></script>
+</body>
+</html>
