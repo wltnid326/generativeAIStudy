@@ -1,0 +1,38 @@
+# 환경변수 및 시크릿
+.env
+.env.*
+*.env
+
+# 인증서/키
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Gradio 캐시 및 인증서
+.gradio/
+
+# OMC 내부 상태
+.omc/
+
+# 생성된 오디오 파일
+*.mp3
+
+# 생성된 결과물
+stt_short_result.json
+stt_short_transcript.txt
+
+# 일반 Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
