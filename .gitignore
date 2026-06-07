@@ -1,0 +1,36 @@
+# 업로드 제외 폴더
+/proj/
+
+# 환경변수 / 시크릿
+.env
+.env.local
+.env*.local
+*.env
+
+# 의존성
+node_modules/
+.pnp
+.pnp.js
+
+# 빌드 결과물
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# 시스템 파일
+.DS_Store
+desktop.ini
+*.pem
+
+# 로그
+npm-debug.log*
+yarn-debug.log*
+
+# Vercel
+.vercel
+
+# Claude Code 내부
+.omc/
+.superpowers/

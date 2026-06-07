@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .claude\\hooks\\request-telegram-approval.ps1",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__run_terminal_cmd",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .claude\\hooks\\request-telegram-approval.ps1",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
